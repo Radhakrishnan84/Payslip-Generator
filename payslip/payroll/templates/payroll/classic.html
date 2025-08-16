@@ -1,0 +1,68 @@
+{% extends "payroll/base.html" %}
+{% block title %}Payslip - Classic{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white border border-gray-300 shadow-lg p-8 rounded-lg">
+  <h1 class="text-center text-3xl font-serif font-bold mb-6">Payslip</h1>
+  
+  <div class="flex justify-between mb-6">
+    <div>
+      <p class="font-bold">{{ d.company_name }}</p>
+      <p class="whitespace-pre-line">{{ d.company_address }}</p>
+    </div>
+    <div class="text-right">
+      <p><strong>Month:</strong> {{ d.month }} {{ d.year }}</p>
+      <p><strong>Pay Date:</strong> {{ d.pay_date }}</p>
+    </div>
+  </div>
+
+  <table class="w-full border-collapse border border-gray-400">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="border border-gray-400 px-4 py-2 text-left">Earnings</th>
+        <th class="border border-gray-400 px-4 py-2 text-right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="border px-4 py-2">Basic</td><td class="border px-4 py-2 text-right">{{ d.basic }}</td></tr>
+      <tr><td class="border px-4 py-2">HRA</td><td class="border px-4 py-2 text-right">{{ d.hra }}</td></tr>
+      <tr><td class="border px-4 py-2">Allowances</td><td class="border px-4 py-2 text-right">{{ d.allowances }}</td></tr>
+      <tr><td class="border px-4 py-2">Bonus</td><td class="border px-4 py-2 text-right">{{ d.bonus }}</td></tr>
+    </tbody>
+    <tfoot>
+      <tr class="bg-gray-50 font-bold">
+        <td class="border px-4 py-2">Total Earnings</td>
+        <td class="border px-4 py-2 text-right">{{ totals.earnings }}</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="mt-6">
+    <table class="w-full border-collapse border border-gray-400">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="border border-gray-400 px-4 py-2 text-left">Deductions</th>
+          <th class="border border-gray-400 px-4 py-2 text-right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="border px-4 py-2">PF</td><td class="border px-4 py-2 text-right">{{ d.pf }}</td></tr>
+        <tr><td class="border px-4 py-2">ESI</td><td class="border px-4 py-2 text-right">{{ d.esi }}</td></tr>
+        <tr><td class="border px-4 py-2">Professional Tax</td><td class="border px-4 py-2 text-right">{{ d.professional_tax }}</td></tr>
+        <tr><td class="border px-4 py-2">TDS</td><td class="border px-4 py-2 text-right">{{ d.tds }}</td></tr>
+        <tr><td class="border px-4 py-2">Other Deductions</td><td class="border px-4 py-2 text-right">{{ d.other_deductions }}</td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="bg-gray-50 font-bold">
+          <td class="border px-4 py-2">Total Deductions</td>
+          <td class="border px-4 py-2 text-right">{{ totals.deductions }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+    <h2 class="text-lg font-bold">Net Pay: ₹ {{ totals.net }}</h2>
+  </div>
+</div>
+{% endblock %}

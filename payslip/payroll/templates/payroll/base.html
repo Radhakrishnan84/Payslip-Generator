@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Payslip Generator{% endblock %}</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'payroll/styles.css' %}">
+
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-gradient-to-b from-slate-50 to-indigo-50 text-slate-900">
+  {% block content %}{% endblock %}
+  <script src="{% static 'payroll/main.js' %}"></script>
+</body>
+</html>

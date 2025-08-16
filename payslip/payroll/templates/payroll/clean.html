@@ -1,0 +1,37 @@
+{% extends "payroll/base.html" %}
+{% block title %}Payslip - Clean{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-bold">{{ d.company_name }}</h1>
+    <p class="text-sm text-gray-500 whitespace-pre-line">{{ d.company_address }}</p>
+    <p class="mt-2"><strong>{{ d.month }} {{ d.year }}</strong> | Pay Date: {{ d.pay_date }}</p>
+  </div>
+
+  <div class="flex justify-between">
+    <div class="w-1/2 pr-4">
+      <h2 class="font-semibold border-b mb-2">Earnings</h2>
+      <p>Basic: {{ d.basic }}</p>
+      <p>HRA: {{ d.hra }}</p>
+      <p>Allowances: {{ d.allowances }}</p>
+      <p>Bonus: {{ d.bonus }}</p>
+      <p class="font-bold mt-2">Total: {{ totals.earnings }}</p>
+    </div>
+    <div class="w-1/2 pl-4">
+      <h2 class="font-semibold border-b mb-2">Deductions</h2>
+      <p>PF: {{ d.pf }}</p>
+      <p>ESI: {{ d.esi }}</p>
+      <p>Professional Tax: {{ d.professional_tax }}</p>
+      <p>TDS: {{ d.tds }}</p>
+      <p>Other: {{ d.other_deductions }}</p>
+      <p class="font-bold mt-2">Total: {{ totals.deductions }}</p>
+    </div>
+  </div>
+
+  <div class="mt-6 text-center bg-green-500 text-white py-3 rounded-md text-lg font-bold">
+    Net Pay: ₹ {{ totals.net }}
+  </div>
+</div>
+{% endblock %}
+

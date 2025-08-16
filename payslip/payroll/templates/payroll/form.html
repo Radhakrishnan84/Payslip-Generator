@@ -1,0 +1,91 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Payslip Generator{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto p-6">
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold tracking-tight">Employee Payslip Generator</h1>
+    <p class="text-slate-600">Totals update live. Preview any template or download a PDF.</p>
+  </div>
+
+  <form id="payslipForm" method="post" action="{% url 'payroll:preview' %}" class="grid grid-cols-1 lg:grid-cols-3 gap-6 bg-white/70 backdrop-blur rounded-2xl p-6 shadow">
+    {% csrf_token %}
+    <div class="lg:col-span-2 space-y-6">
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Company</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium">Company Name</label>{{ form.company_name }}</div>
+          <div class="md:col-span-2"><label class="block text-sm font-medium">Company Address</label>{{ form.company_address }}</div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Employee</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div><label class="block text-sm font-medium">Employee Name</label>{{ form.employee_name }}</div>
+          <div><label class="block text-sm font-medium">Employee ID</label>{{ form.employee_id }}</div>
+          <div><label class="block text-sm font-medium">Designation</label>{{ form.designation }}</div>
+          <div><label class="block text-sm font-medium">Department</label>{{ form.department }}</div>
+          <div><label class="block text-sm font-medium">Bank A/C</label>{{ form.bank_account }}</div>
+          <div><label class="block text-sm font-medium">IFSC</label>{{ form.ifsc }}</div>
+          <div><label class="block text-sm font-medium">PAN</label>{{ form.pan }}</div>
+          <div><label class="block text-sm font-medium">UAN</label>{{ form.uan }}</div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Period</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div><label class="block text-sm font-medium">Month</label>{{ form.month }}</div>
+          <div><label class="block text-sm font-medium">Year</label>{{ form.year }}</div>
+          <div><label class="block text-sm font-medium">Pay Date</label>{{ form.pay_date }}</div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Earnings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div><label class="block text-sm font-medium">Basic</label>{{ form.basic }}</div>
+          <div><label class="block text-sm font-medium">HRA</label>{{ form.hra }}</div>
+          <div><label class="block text-sm font-medium">Allowances</label>{{ form.allowances }}</div>
+          <div><label class="block text-sm font-medium">Bonus</label>{{ form.bonus }}</div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Deductions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div><label class="block text-sm font-medium">PF</label>{{ form.pf }}</div>
+          <div><label class="block text-sm font-medium">ESI</label>{{ form.esi }}</div>
+          <div><label class="block text-sm font-medium">Professional Tax</label>{{ form.professional_tax }}</div>
+          <div><label class="block text-sm font-medium">TDS</label>{{ form.tds }}</div>
+          <div><label class="block text-sm font-medium">Other</label>{{ form.other_deductions }}</div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold">Notes</h2>
+        {{ form.notes }}
+      </section>
+    </div>
+
+    <aside class="space-y-4">
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h3 class="font-semibold mb-2">Template</h3>
+        {{ form.template }}
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-2">
+        <h3 class="font-semibold">Live Totals</h3>
+        <div class="flex items-center justify-between"><span>Earnings</span><span id="earnings" class="font-mono">0.00</span></div>
+        <div class="flex items-center justify-between"><span>Deductions</span><span id="deductions" class="font-mono">0.00</span></div>
+        <div class="border-t pt-2 flex items-center justify-between"><span class="font-semibold">Net Pay</span><span id="net" class="font-bold font-mono text-green-700">0.00</span></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button formaction="{% url 'payroll:preview' %}" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white shadow hover:shadow-lg transition">Preview</button>
+        <button formaction="{% url 'payroll:download' %}" class="px-4 py-2 rounded-2xl bg-emerald-600 text-white shadow hover:shadow-lg transition">Download PDF</button>
+      </div>
+    </aside>
+  </form>
+</div>
+{% endblock %}
